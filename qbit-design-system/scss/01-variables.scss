@@ -1,0 +1,72 @@
+// ---------------------------------------------------------------------------
+// qbit design system - sizing tokens
+// Extracted from the portfolio (tobi.q-bit.me) and the candidus Ghost theme.
+// ---------------------------------------------------------------------------
+
+// Screen breakpoints
+$xxs-screen-size: 375px;
+$xs-screen-size: 575px;
+$sm-screen-size: 767px;
+$md-screen-size: 992px;
+$lg-screen-size: 1200px;
+$xl-screen-size: 1500px;
+$xxl-screen-size: 1600px;
+
+// Page container widths per breakpoint
+$xs-container-size: 320px;
+$sm-container-size: 567px;
+$md-container-size: 768px;
+$lg-container-size: 1024px;
+$xl-container-size: 1024px;
+$xxl-container-size: 1280px;
+
+// Text sizes
+$text-xxs: 0.75em;
+$text-xs: 0.875em;
+$text-sm: 1em;
+$text-base: 1.075em;
+$text-md: $text-base;
+$text-lg: 1.125em;
+$text-xl: 1.25em;
+$text-2xl: 1.75em;
+$text-xxl: $text-2xl;
+$text-3xl: 2.25em;
+$text-max: $text-3xl;
+$text-4xl: 3em;
+
+// Line heights
+$line-height-xs: 1.5rem;
+$line-height-sm: 1.75rem;
+$line-height-md: 2rem;
+$line-height-lg: 2.25rem;
+$line-height-xl: 2.5rem;
+$line-height-xxl: 4rem;
+$line-height-body: 1.7;
+
+// Border radii
+$border-radius-xs: 0.25rem;
+$border-radius-sm: 0.5rem;
+$border-radius-md: 1rem;
+$border-radius-lg: 2rem;
+$border-radius-xl: 4rem;
+$border-radius-xxl: 8rem;
+$border-radius-round: 9999px;
+
+// Spacing utilities are generated from these steps:
+// .m[lrtpbxy]{n} { margin/padding: calc(n * 0.5) + rem }
+$gap-sizes: (0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12);
+$gap-base: 0.5rem;
+
+// Grid
+$container-width: 95%;
+$container-max-width: $xxl-container-size;
+$col-padding: 1rem;
+$col-sizes: (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12);
+
+// Motion
+$animation-speed-fast: 0.2s;
+$animation-speed-base: 0.5s;
+
+// Modules
+$navbar-size: 4rem;
+$sidebar-size: 20rem;

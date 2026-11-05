@@ -1,0 +1,138 @@
+// ---------------------------------------------------------------------------
+// qbit design system - theme tokens
+// All colors that change per theme are CSS custom properties.
+// Triplets ("r, g, b") allow alpha variations via rgba(var(--token), a).
+// Dark is the DEFAULT look: :root without a theme class is dark.
+// ---------------------------------------------------------------------------
+
+:root,
+:root.dark-theme {
+	--color-bg: 5, 8, 16;
+	--color-surface: 11, 16, 27;
+	--color-surface-raised: 17, 24, 39;
+	--color-border-muted: 35, 44, 64;
+	--color-border-strong: 58, 69, 92;
+	--color-text: 238, 243, 250;
+	--color-text-muted: 150, 162, 181;
+	--color-primary: 64, 156, 255;
+	--color-secondary: 178, 122, 255;
+	--color-on-accent: 255, 255, 255;
+
+	// Canvas of the moving-lines background (see 07-flow-background.scss)
+	--canvas-primary: 64, 156, 255;
+	--canvas-secondary: 178, 122, 255;
+
+	--color-shadow: rgba(3, 7, 15, 0.45);
+	--color-shadow-strong: rgba(3, 7, 15, 0.6);
+	--color-btn-shadow: rgba(64, 156, 255, 0.3);
+	--color-btn-shadow-hover: rgba(64, 156, 255, 0.45);
+	--color-glow-primary: rgba(64, 156, 255, 0.06);
+	--color-glow-secondary: rgba(178, 122, 255, 0.05);
+	--color-selection: rgba(64, 156, 255, 0.35);
+	--color-shine: rgba(255, 255, 255, 0.35);
+
+	// Glass card surface (flat in the light theme)
+	--card-background: linear-gradient(180deg,
+			rgba(var(--color-primary), 0.04),
+			rgba(var(--color-surface), 0.6) 35%);
+}
+
+:root.light-theme {
+	--color-bg: 245, 248, 252;
+	--color-surface: 255, 255, 255;
+	--color-surface-raised: 241, 245, 249;
+	--color-border-muted: 226, 232, 240;
+	--color-border-strong: 203, 213, 225;
+	--color-text: 15, 23, 42;
+	--color-text-muted: 100, 116, 139;
+	--color-primary: 37, 99, 235;
+	--color-secondary: 124, 58, 237;
+	--color-on-accent: 255, 255, 255;
+	--canvas-primary: 37, 99, 235;
+	--canvas-secondary: 124, 58, 237;
+
+	--color-shadow: rgba(15, 23, 42, 0.12);
+	--color-shadow-strong: rgba(15, 23, 42, 0.2);
+	--color-btn-shadow: rgba(37, 99, 235, 0.3);
+	--color-btn-shadow-hover: rgba(37, 99, 235, 0.45);
+	--color-glow-primary: rgba(37, 99, 235, 0.08);
+	--color-glow-secondary: rgba(124, 58, 237, 0.06);
+	--color-selection: rgba(37, 99, 235, 0.25);
+	--color-shine: rgba(255, 255, 255, 0.6);
+	--card-background: rgba(var(--color-surface), 0.88);
+}
+
+// Midnight: fully still variant of the dark theme
+:root[data-theme='midnight'] {
+	--color-bg: 0, 0, 0;
+	--color-surface: 16, 18, 26;
+	--color-surface-raised: 22, 25, 35;
+	--color-border-muted: 36, 40, 54;
+	--color-border-strong: 60, 66, 86;
+	--color-text: 242, 246, 252;
+	--color-text-muted: 168, 176, 194;
+	--color-primary: 80, 165, 255;
+	--color-secondary: 190, 140, 255;
+	--color-on-accent: 255, 255, 255;
+	--canvas-primary: 80, 165, 255;
+	--canvas-secondary: 190, 140, 255;
+	--color-shadow: rgba(0, 0, 0, 0.65);
+	--color-shadow-strong: rgba(0, 0, 0, 0.85);
+	--color-btn-shadow: rgba(80, 165, 255, 0.35);
+	--color-btn-shadow-hover: rgba(80, 165, 255, 0.5);
+	--color-glow-primary: rgba(80, 165, 255, 0.09);
+	--color-glow-secondary: rgba(190, 140, 255, 0.08);
+	--color-selection: rgba(80, 165, 255, 0.4);
+	--color-shine: rgba(255, 255, 255, 0.3);
+	--card-background: linear-gradient(180deg,
+			rgba(var(--color-primary), 0.05),
+			rgba(var(--color-surface), 0.7) 35%);
+}
+
+// ---------------------------------------------------------------------------
+// Theme mixin contracts
+// ---------------------------------------------------------------------------
+
+@function theme-color($for) {
+	@return var(--#{$for}-color);
+}
+
+@mixin theme-colors {
+	background-color: theme-color('bg') !important;
+	color: theme-color('text') !important;
+	fill: theme-color('text') !important;
+}
+
+@mixin theme-colors-just-text {
+	color: theme-color('text') !important;
+	fill: theme-color('text') !important;
+}
+
+// Convenience aliases onto the token triplets
+@function bg-color() {
+	@return rgb(var(--color-bg));
+}
+
+@function surface-color() {
+	@return rgb(var(--color-surface));
+}
+
+@function raised-color() {
+	@return rgb(var(--color-surface-raised));
+}
+
+@function text-color() {
+	@return rgb(var(--color-text));
+}
+
+@function muted-text-color() {
+	@return rgb(var(--color-text-muted));
+}
+
+@function primary-color() {
+	@return rgb(var(--color-primary));
+}
+
+@function secondary-color() {
+	@return rgb(var(--color-secondary));
+}

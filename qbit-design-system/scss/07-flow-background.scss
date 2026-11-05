@@ -1,0 +1,58 @@
+// ---------------------------------------------------------------------------
+// qbit design system - moving-lines background container
+// Pairs with ts/FlowBackground.ts, which mounts this structure and paints
+// the canvas: drifting nodes linked by edges, with comet pulses travelling
+// along them. Clicking empty background space connects two new nodes.
+// ---------------------------------------------------------------------------
+
+.flow {
+	position: fixed;
+	inset: 0;
+	z-index: -999;
+	overflow: hidden;
+	pointer-events: none;
+
+	&__canvas {
+		position: absolute;
+		inset: 0;
+		opacity: 0.9;
+	}
+
+	// Blurred color fields behind the canvas
+	&__glow {
+		position: absolute;
+		border-radius: 9999px;
+		filter: blur(90px);
+
+		&--primary {
+			width: 55vw;
+			height: 55vw;
+			top: -25vw;
+			right: -18vw;
+			background: var(--color-glow-primary);
+		}
+
+		&--secondary {
+			width: 45vw;
+			height: 45vw;
+			bottom: -20vw;
+			left: -15vw;
+			background: var(--color-glow-secondary);
+		}
+	}
+}
+
+// Midnight keeps the background completely still: a single static frame
+// is rendered instead of running the animation loop.
+html[data-theme='midnight'] {
+	.gradient {
+		animation: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		animation: none !important;
+		transition: none !important;
+	}
+}

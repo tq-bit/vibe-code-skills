@@ -1,0 +1,13 @@
+// ---------------------------------------------------------------------------
+// qbit design system - fonts
+// The fonts themselves are loaded separately, e.g. via
+//   @fontsource/inter (300, 400, 500, 600, 700) and
+//   @fontsource/space-grotesk (400, 500, 700).
+// A project may override these with its own stacks by redefining the vars
+// (Ghost injects --gh-font-heading / --gh-font-body when set in admin).
+// ---------------------------------------------------------------------------
+
+:root {
+	--font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+	--font-heading: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+}
