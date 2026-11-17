@@ -13,7 +13,7 @@ drop-in SCSS files plus the animated background plugin.
 
 | File | Contents |
 |---|---|
-| `scss/01-variables.scss` | Screen/container sizes, text scale, line heights, radii, gap steps, spacing |
+| `scss/01-variables.scss` | Screen/container sizes, text scale, line heights, radii, spacing scale (4px grid), layout tokens, motion tokens |
 | `scss/02-themes.scss` | RGB-triplet color tokens (dark default, light, midnight), theme mixins |
 | `scss/03-fonts.scss` | Font family tokens |
 | `scss/04-mixins.scss` | Surfaces, buttons, tag pills, gradient text/underline, cards, bars, inputs |
@@ -52,6 +52,44 @@ drop-in SCSS files plus the animated background plugin.
 - Emphasis text uses the animated gradient (see `@mixin featured-text`);
   links get the gradient underline that expands on hover.
 - Dark-first: the dark palette is the canonical look.
+
+## Layout rules
+
+- An app shell fills the viewport: sidebar 240-280px (`$app-sidebar-width` =
+  256px), fluid content with 24-32px page padding (`$app-page-padding`),
+  capped at 1600px (`$app-content-max`) on very wide screens. Top bar 56-64px
+  (`$app-topbar-height`).
+- Navigation is the densest part of an app: rows 32-36px (`$app-row-compact` /
+  `$app-row`), gap 2-4px (`$app-nav-gap`), icons in one column, labels on one
+  line. A section label sits 24px above and 8px below its own items
+  (`$app-section-above` / `$app-section-below`) — closer to its items than to
+  the section above.
+- One primary action and at most one secondary per view; navigation stays
+  quiet. Compose the first screen as a whole — no dead empty band. On small
+  screens everything stacks in reading order; no text below 11px.
+
+## Spacing (gap) rules
+
+- Everything sits on the 4px grid — `$spacing-scale`: 4, 8, 12, 16, 20, 24, 32,
+  40, 48, 64, 80, 96, 128px (`$spacing-base` = 4px).
+- Same thing, same size: one height and one gap per list, one padding per
+  card row. Space shows grouping — smaller inside a group than between
+  groups. 2px nudges only inside small controls; replace one-off arbitrary
+  values (`mt-[13px]`, `py-[11px]`) with steps from the scale.
+
+## Motion rules
+
+- One easing curve for everything (`$ease-standard`) and three duration
+  roles: `$duration-feedback` for hover/press/toggles, `$duration-menu` for
+  menus/popovers/tooltips, `$duration-enter` for entrances and sheets.
+- Entering elements fade and rise 6-12px (`$rise-distance`); at most one
+  entrance on load, with a small stagger (`$stagger-step`, 40-60ms, max 6
+  items). Pressing scales down tiny (`$press-scale`).
+- Transition only `color`, `background-color`, `border-color`, `opacity` and
+  `transform` — never width, height, top, left or margins.
+- No looping animation on non-live elements; the moving-lines flow
+  background and live status dots are the sanctioned exceptions.
+  `prefers-reduced-motion` renders the flow background as a static frame.
 
 ## Gotchas
 

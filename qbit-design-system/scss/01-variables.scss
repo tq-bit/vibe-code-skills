@@ -63,9 +63,42 @@ $container-max-width: $xxl-container-size;
 $col-padding: 1rem;
 $col-sizes: (1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12);
 
-// Motion
+// Motion (legacy speeds; new work uses the motion scale below)
 $animation-speed-fast: 0.2s;
 $animation-speed-base: 0.5s;
+
+// Layout — app shell proportions
+// Shell fills the viewport; sidebar 240-280px; content fluid with 24-32px
+// page padding, capped at 1600px on very wide screens; top bar 56-64px.
+$app-sidebar-width: 16rem; // 256px
+$app-topbar-height: 3.5rem; // 56px
+$app-page-padding: 1.5rem; // 24px (32px on wide screens)
+$app-content-max: 100rem; // 1600px cap
+$app-nav-row: 2.25rem; // 36px nav row
+$app-nav-gap: 0.25rem; // 4px between nav rows
+$app-section-above: 1.5rem; // 24px above a section label
+$app-section-below: 0.5rem; // 8px below it
+$app-row-compact: 2rem; // 32px compact row
+$app-row: 2.25rem; // 36px default row
+$app-row-touch: 2.5rem; // 40px touch row
+
+// Spacing scale — canonical 4px grid for all margins/paddings/gaps:
+// 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128 px.
+// Same thing, same size; space shows grouping (inside a group smaller than
+// between groups). 2px nudges only inside small controls. The $gap-sizes /
+// $gap-base utilities above are the legacy 8px-step scale — new work uses
+// $spacing-* below.
+$spacing-base: 0.25rem; // 4px
+$spacing-scale: (4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128);
+
+// Motion scale — one easing curve, three duration roles
+$ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+$duration-feedback: 0.15s; // hover, press, toggles (120-180ms)
+$duration-menu: 0.2s; // menus, popovers, tooltips (160-220ms)
+$duration-enter: 0.4s; // entrances, sheets (300-500ms)
+$rise-distance: 0.5rem; // 8px rise on enter (6-12px)
+$press-scale: 0.98; // press scale-down (0.97-0.98)
+$stagger-step: 0.05s; // 40-60ms between staggered items, max 6
 
 // Modules
 $navbar-size: 4rem;
