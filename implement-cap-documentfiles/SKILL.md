@@ -33,7 +33,7 @@ archived document (fileContent = null, fileArchiveId = <ID>)
 | `srv/documents/DocumentsApi.cds` | `DocumentService` projection of the entity |
 | `srv/documents/DocumentsApi.ts` | Handler registration (AFTER READ / BEFORE DELETE wiring) |
 | `srv/documents/DocumentMetadataHandler/` | One module per use-case, re-exported via `index.ts` |
-| `srv/jobs/JobsApi.cds` / `JobsApi.ts` | Unbound `JobService` actions triggered by the SAP Job Scheduler |
+| `srv/jobs/JobsApi.cds` / `JobsApi.ts` | Unbound `JobService` actions triggered by the SAP Job Scheduler — load `implement-cap-jobs` for the job-service pattern |
 | `srv/store/` | Provider-agnostic object store (`archive.factory.ts`, `core/` drivers) |
 | `@types/ObjectStore.d.ts` | `IObjectStore` contract, provider credential types, error codes |
 

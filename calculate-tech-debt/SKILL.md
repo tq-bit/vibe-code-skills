@@ -5,7 +5,7 @@ description: Load this skill when the user asks for a code review, sanity check,
 
 # Calculate Technical Debt
 
-Perform a **read-only** review. Do not modify, create, or delete any file in the target project. Never commit. If the user asks for fixes afterwards, that is a separate task after the review is delivered.
+Perform a **read-only** review. Do not modify, create, or delete any file in the target project. Never commit — follow the repository's own rules (`AGENTS.md`). If the user asks for fixes afterwards, that is a separate task after the review is delivered.
 
 ## Process
 
