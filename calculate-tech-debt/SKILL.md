@@ -20,6 +20,18 @@ Perform a **read-only** review. Do not modify, create, or delete any file in the
    - 7-8: real bugs or structural rot — only assign with concrete evidence (named the broken line, the dead path, or the wrong behavior). Placeholder test suites masquerading as coverage belong here.
    - 9-10: essentially unmaintainable; reserve for genuine spaghetti.
 6. **Weigh criteria by impact:** runtime correctness bugs first, then guideline violations the user explicitly mandated (custom Error classes, naming conventions), then duplication/dead code, then style. Do not inflate scores for cosmetic issues.
+7. **Validate before reporting.** Every finding needs a concrete case: "this input or situation leads to this wrong result" — no case, no finding. Before calling code unused, grep the whole tree for it, including tests, fixtures, config, and string or dynamic references. A `shortcut:` comment that names its limit is a decision, not a finding, unless the expected load already crosses it. No style taste, no "consider", no vague worries.
+
+## What to look for
+
+Score and findings run through six lenses, in this order of importance:
+
+1. **Bug:** wrong result, crash, missed edge case (empty, zero, last item, rounding, time zones), a caller broken by the change, a fix applied in one caller while the shared function stays broken.
+2. **Risk:** security holes (injection, weak randomness, secrets, missing checks on input from users), data loss (errors swallowed, writes in the wrong order, no transaction).
+3. **Scale:** fine for one user, wrong for many — check-then-write races, the same work done by every process, memory or lists that only grow, a query per item, O(n²) on big input, per-process state that must be shared. Judge against the repo's expected load (README, deploy config) and state the load you assumed.
+4. **Missing test:** risky logic (a branch, a parser, money, security, data writes, a bug fix) with no test that fails when it breaks. One good test, not coverage.
+5. **Speed:** big slowdowns are problems; small wins in a hot loop are suggestions.
+6. **Lean:** code that should not exist or should be smaller — delete dead code and unused options; reuse the repo's helper (name the path); stdlib/native over a new dependency; yagni on one-implementation abstractions and pass-through wrappers; merge near-copies; split by job, never by line count and never into helpers that exist only to shorten a function.
 
 ## Output format
 
@@ -28,12 +40,14 @@ Produce exactly this structure:
 1. **Method note** — one short paragraph: what was reviewed, what was excluded and why, how scoring was computed.
 2. **Per-file tables**, grouped by area/module. Columns: file, score, one-line rationale. Bold the scores of 6 and above.
 3. **Verification evidence** — the typecheck/lint result, the build-coverage blind spots, and which high-severity findings no tooling catches.
-4. **Final score** — a small table with the line-weighted average (weight = lines per file), the unweighted mean, and a breakdown per top-level area. Compute these arithmetically (script or calculator), never eyeball them.
-5. **Verdict** — 2-4 sentences: overall state, the top issues by severity, and a one-line estimate of what fixing the worst files would move the score to.
+4. **Narrative findings** — group the non-score findings as **Must fix** (bug, security, data loss, breaks at the expected load), **Should fix** (risky code without a test, real slowness, duplication, code that should not exist), **Nice to have** (small speed-ups, shorter forms). Number findings across all groups, at most 20, so the user can say "fix 2 and 5". Each finding has four parts, one or two short sentences each: **What this is**, **Problem**, **Fix**, **If we skip it**, with a `path:line` citation. Use plain English; explain a technical term the first time it appears.
+5. **Final score** — a small table with the line-weighted average (weight = lines per file), the unweighted mean, and a breakdown per top-level area. Compute these arithmetically (script or calculator), never eyeball them.
+6. **Verdict** — 2-4 sentences: overall state, the top issues by severity, and a one-line estimate of what fixing the worst files would move the score to.
 
 Additional rules:
 
 - Cite evidence as `path/to/file.ts:line` or quote the exact broken expression.
 - Flag claims you could not verify as "Unverified" (per project guideline requirements).
+- Close the report with `Lean: -<N> lines possible.` when lean findings exist, and `Not checked:` for the parts you did not read or could not run.
 - Do not write the review to a file in the repo; the review is the response. Scratch files for computation go to the session scratchpad only.
 - If the user's guidelines require consulting an MCP server for the technology in scope (e.g. CAP/UI5), do so before making claims about framework behavior, and cite it.
